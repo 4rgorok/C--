@@ -1,0 +1,15 @@
+int fun(int jeden){
+    print(jeden);
+    int fun(int a){
+        print(a);
+        return 0;
+    }
+    fun(123, 2); //tutaj jest zła liczba parametrow - blad
+    return 0;
+}
+
+int main()
+{ 
+    print(fun(1)); // tutaj jest dobra liczba parametrow
+    return 0;
+}

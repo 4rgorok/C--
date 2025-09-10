@@ -1,0 +1,15 @@
+// pokazanie dzialania returna jest tez w tescie 4_function_rek_2
+int fun(int xd){
+    int a;
+    a = 45;
+    return xd + a;
+}
+int main()
+{
+    int a;
+    a = 10;
+    print(a);
+    a = fun(a);
+    print(a);
+    return 0;
+}

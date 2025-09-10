@@ -1,0 +1,10 @@
+int main()
+{
+    int a;
+    a = 10;
+    // bledne typy wylapywane dynamicznie podczas wykonywania programu
+    if(a == true){
+        print(a);
+    }
+    return 0;
+}

@@ -1,0 +1,15 @@
+int fun(int xd){
+    int a;
+    a = 45;
+    print(xd + a);
+    return 0;
+}
+int main()
+{
+    int a;
+    a = 10;
+    print(a);
+    fun(a);
+    print(a);
+    return 0;
+}

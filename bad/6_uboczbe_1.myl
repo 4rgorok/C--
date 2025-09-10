@@ -1,0 +1,9 @@
+int main()
+{
+    char a;
+    a = 'q';
+    print(a);
+    // a must be an integer
+    a+=10;
+    return 0;
+}

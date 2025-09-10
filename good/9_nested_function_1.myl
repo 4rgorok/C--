@@ -1,0 +1,16 @@
+int fun(int jeden){
+    print(jeden);
+    int razy2(int x){
+        print(jeden); //have access to local variable in fun declared above
+        jeden = 1; // zmieniam wartosc ale zostanie zaaplikowana dopiero po linijce 8;
+        return x*2;
+    }
+    print(razy2(jeden));
+    return jeden;
+}
+
+int main()
+{ 
+    print(fun(10));
+    return 0;
+}

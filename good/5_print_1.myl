@@ -1,0 +1,9 @@
+int c(){
+    print('c');
+    return 1;
+}
+int main()
+{
+    print(c());
+    return 0;
+}

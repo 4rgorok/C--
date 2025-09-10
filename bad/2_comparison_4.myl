@@ -1,0 +1,8 @@
+int main()
+{
+    int a;
+    a = 50;
+    // nie moge porownac liczby ze znakiem
+    print(a > 'c');
+    return 0;
+}

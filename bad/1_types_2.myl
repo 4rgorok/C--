@@ -1,0 +1,11 @@
+int main()
+{
+    if(5 > 4){
+        print(true);
+    }
+    // blad w czasie wywolania
+    if(2 + 2){
+        print(false);
+    }
+    return 0;
+}

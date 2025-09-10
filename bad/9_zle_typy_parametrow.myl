@@ -1,0 +1,15 @@
+int fun(int jeden){
+    print(jeden);
+    int fun(int a){
+        print(a);
+        return 0;
+    }
+    fun(123);
+    return 0;
+}
+
+int main()
+{ 
+    print(fun('c')); // zly typ parametru;
+    return 0;
+}

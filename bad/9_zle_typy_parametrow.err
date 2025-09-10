@@ -1,0 +1,1 @@
+ERROR: Type mismatch: Variable Ident "jeden" expects type TypeInt, but got value CharVal 'c'

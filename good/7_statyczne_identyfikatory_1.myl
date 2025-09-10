@@ -1,0 +1,28 @@
+int main()
+{
+    int a;
+    a = 10;
+    int b;
+    b = 10;
+    if(true){
+        print(a);
+        // nadpisanie deklaracji w lokalnym bloku
+        int a;
+        a = 20;
+        print(a);
+        if(true){
+            // nadpisanie wartosci 2 bloki w gore
+            b = 100;
+            print(b); // wypisze 100
+            int b;
+            b = 1;
+            print(b); // wypisze 1;
+        }
+        print(b); // wypisze 100
+        b+=10;
+    }
+    // powrot do oryginalnej wartosci
+    print(a);
+    print(b); // wypisze 110
+    return 0;
+}

@@ -1,0 +1,7 @@
+int main()
+{ 
+    int x;
+    x = y * 2; // y nie istnieje
+    print(x);
+    return 0;
+}

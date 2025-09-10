@@ -1,0 +1,16 @@
+Język imperatywny C--
+
+Funkcjonalności:
+
+1) Co najmniej dwa typy wartości w wyrażeniach: int i bool (to znaczy if 2+2 then _ parsuje się, ale wyrażenie ma niepoprawny typ).
+2) Arytmetyka, porównania.
+3) while, if (z else i bez, może być też składnia if _ elif _ else _ endif).
+4) Funkcje lub procedury (bez zagnieżdżania), rekurencja.
+5) Jawne wypisywanie wartości na wyjście (instrukcja lub wbudowana procedura print).
+6) pętla for w stylu Pascala,
+7) wyrażenia z efektami ubocznymi (przypisania, operatory języka C ++, += itd).
+8) Przesłanianie identyfikatorów ze statycznym ich wiązaniem (np. zmienne globalne i lokalne w funkcjach lub lokalne w blokach).
+9) Jawnie obsłużone dynamiczne błędy wykonania, np. dzielenie przez zero.
+10) Funkcje zwracające wartość (tzn. nie tylko procedury; za to mogą być tylko funkcje – jak w C).
+11) Dowolnie zagnieżdżone definicje funkcji / procedur z zachowaniem poprawności statycznego wiązania identyfikatorów (jak w Pascalu).
+

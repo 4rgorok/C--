@@ -1,0 +1,15 @@
+int fun(int jeden){
+    print('t');
+    int fun(int jeden){ // lokalne nadpisanie funkcji
+        print(jeden);
+        return 0;
+    }
+    fun(jeden); //nie ma rekurencji przez lokalne nadpisanie
+    return 0;
+}
+
+int main()
+{ 
+    print(fun(10)); // tutaj jedynie jest widoczna ta globalna 'fun'
+    return 0;
+}

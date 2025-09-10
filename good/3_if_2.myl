@@ -1,0 +1,15 @@
+int main()
+{
+    int a;
+    a = 7;
+    if(a == 10){
+        print('t');
+    }
+    else{
+        print('n');
+        if(a > 5){
+            print(a);
+        }
+    }
+    return 0;
+}

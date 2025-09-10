@@ -1,0 +1,133 @@
+-- Gramatyka języka UnHolyC
+
+Progr.  Program ::= Declaration_list Main_function;
+Progr2. Program ::= Main_function;
+
+Main.   Main_function ::= "int main()" Statement_body;
+
+
+Decl1.  Declaration_list ::= Declaration_list Declaration;
+Decl2.  Declaration_list ::= Declaration;
+Decl3.  Declaration_list ::= "";
+
+VarDecl.    Declaration ::= Variable_declaration; 
+FunDecl.    Declaration ::= Function_declaration;
+EptDecl.    Declaration ::= "";
+
+Decl.       Variable_declaration ::= Type Simple_Variable_declaration_init ";" ;
+
+VarNoInit.  Simple_Variable_declaration_init ::= Ident;
+
+TypeInt.    Type ::= "int";
+TypeBool.   Type ::= "bool";
+TypeChar.   Type ::= "char";
+
+FuncDecl.   Function_declaration ::= Type Ident "(" Function_parameters ")" Statement_body;
+
+Params.         Function_parameters  ::= Parameter_list;
+ParamsEmpty.    Function_parameters  ::= "";
+
+ParamsList.     Parameter_list  ::= Parameter_list "," Parameter;
+ParamsSingle.   Parameter_list  ::= Parameter;
+
+ParamNormal.    Parameter   ::= Type Ident;
+
+StatementBody.  Statement_body  ::= "{" Statement_list "}";
+
+StatementList.      Statement_list ::= Statement Statement_list;
+StatementListEmpty. Statement_list ::= "";
+
+StatementDecl.      Statement   ::= Variable_declaration;
+StatementLocalFun.  Statement   ::= Function_declaration;
+StatementExp.       Statement   ::= Simple_expression ";";
+StatementIf.        Statement   ::= If_statement;
+StatementWhile.     Statement   ::= While_loop;
+StatementFor.       Statement   ::= For_loop;
+StatementPrint.     Statement   ::= "print" "(" Simple_expression ")" ";";
+StatementReturn.    Statement   ::= "return" Simple_expression ";";
+
+If.     If_statement    ::= "if" "(" Simple_expression ")" Statement_body;  
+IfElse. If_statement    ::= "if" "(" Simple_expression ")" Statement_body "else" Statement_body;
+
+While.  While_loop  ::= "while" "(" Simple_expression ")" Statement_body;
+
+For.    For_loop    ::= "for" "(" Ident "=" Integer "to" Integer ")" Statement_body;
+
+OrExp.      Simple_expression   ::= Simple_expression "||" Simple_expression1; 
+--OrExp.          Simple_expression   ::= Simple_expression1;
+
+AndExpr.     Simple_expression1  ::= Simple_expression1 "&&" Simple_expression2;
+--NotExpr.        Simple_expression1  ::= Simple_expression2;
+
+NotExpr.     Simple_expression2  ::= "!" Simple_expression3;
+--RelExpr.        Simple_expression2  ::= Simple_expression3;
+
+RelExpr.     Simple_expression3   ::= Simple_expression4 Relational_operator Simple_expression4;
+--SumExpr.        Simple_expression3   ::= Simple_expression4;
+
+SumExpr.     Simple_expression4  ::= Simple_expression4 Sum_operator Simple_expression5;
+--MulExpr.        Simple_expression4  ::= Simple_expression5;
+
+MulExpr.     Simple_expression5  ::= Simple_expression5 Mul_operator Simple_expression6;
+--NegOpr.         Simple_expression5  ::= Simple_expression6;
+
+NegOp.          Simple_expression6  ::= "-" Simple_expression7;
+--NegOpEnt.       Simple_expression6  ::= Simple_expression7;
+
+EntVar.         Simple_expression7  ::= Variable;
+ExpAssign.      Simple_expression7  ::= Variable Assign_operator Simple_expression; 
+--EntPar.         Simple_expression7  ::= "(" Expression ")";
+EntCall.        Simple_expression7  ::= Function_call;
+EntConst.       Simple_expression7  ::= Constant;
+
+
+
+_.  Simple_expression7  ::= "(" Simple_expression ")";
+_.  Simple_expression6  ::= Simple_expression7;
+_.  Simple_expression5  ::= Simple_expression6;
+_.  Simple_expression4  ::= Simple_expression5;
+_.  Simple_expression3  ::= Simple_expression4;
+_.  Simple_expression2  ::= Simple_expression3;
+_.  Simple_expression1  ::= Simple_expression2;
+_.  Simple_expression   ::= Simple_expression1;
+--_.  Expression  ::= Simple_expression;
+
+VarNormal.      Variable    ::= Ident;
+
+FunCall.        Function_call   ::= Ident "(" Arguments ")";
+
+Args.           Arguments   ::= Argument_list;
+ArgsEmpty.      Arguments   ::= "";
+
+ArgList.        Argument_list   ::= Argument_list "," Simple_expression;
+ArgListSingle.  Argument_list   ::= Simple_expression;
+
+ConstInt.       Constant    ::= Integer;
+ConstTrue.      Constant    ::= "true";
+ConstFalse.     Constant    ::= "false";
+ConstChar.      Constant    ::= Char;
+
+
+Assign.     Assign_operator ::= "=";
+PlusEq.     Assign_operator ::= "+=";
+MinusEq.    Assign_operator ::= "-=";
+MulEq.      Assign_operator ::= "*=";
+DivEq.      Assign_operator ::= "/=";
+ModEq.      Assign_operator ::= "%=";
+
+Equal.      Relational_operator ::= "==";
+NotEqual.   Relational_operator ::= "!=";
+Greater.    Relational_operator ::= ">";
+GreaterEq.  Relational_operator ::= ">=";
+Less.       Relational_operator ::= "<";
+LessEq.     Relational_operator ::= "<=";
+
+Add.        Sum_operator    ::= "+";
+Sub.        Sum_operator    ::= "-";
+
+Mul.        Mul_operator    ::= "*";
+Div.        Mul_operator    ::= "/";
+Mod.        Mul_operator    ::= "%";
+
+comment "/*" "*/" ;
+comment "//";
